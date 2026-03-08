@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来自杨思凝的心意</title>
+
+<style>
+
+body{
+margin:0;
+font-family:"Microsoft YaHei";
+background:linear-gradient(#ffd6e7,#fff);
+text-align:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+h1{
+color:#ff4d88;
+}
+
+.letter{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+max-width:400px;
+margin:auto;
+line-height:1.8;
+}
+
+.game{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+max-width:300px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.clover{
+font-size:42px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.clover:hover{
+transform:scale(1.2);
+}
+
+#message{
+margin-top:20px;
+font-size:18px;
+color:#ff4d88;
+min-height:30px;
+}
+
+#final{
+margin-top:25px;
+font-size:24px;
+color:#e6005c;
+display:none;
+font-weight:bold;
+}
+
+/* 飘花 */
+
+.flower{
+position:fixed;
+top:-20px;
+font-size:18px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>蔡仕华</h1>
+<h3>来自杨思凝的一封心意</h3>
+
+<div class="letter">
+
+有些话想了很久，还是决定认真地写下来。  
+在很多普通的日子里，我慢慢发现自己越来越在意你。
+
+也许一开始只是好感，但时间久了，我才明白，  
+那是一种希望你过得很好、希望能一直看见你的心情。
+
+我不知道未来会发生什么，  
+但如果可以，我希望未来的某一段路能和你一起走。
+
+所以今天想认真地告诉你——  
+
+<strong>蔡仕华，我喜欢你。</strong>
+
+</div>
+
+<h3 style="margin-top:30px;">🍀 点击四叶草看看祝福</h3>
+
+<div class="game">
+
+<div class="clover" onclick="clickClover(this)">🍀</div>
+<div class="clover" onclick="clickClover(this)">🍀</div>
+<div class="clover" onclick="clickClover(this)">🍀</div>
+
+<div class="clover" onclick="clickClover(this)">🍀</div>
+<div class="clover" onclick="clickClover(this)">🍀</div>
+<div class="clover" onclick="clickClover(this)">🍀</div>
+
+<div class="clover" onclick="clickClover(this)">🍀</div>
+<div class="clover" onclick="clickClover(this)">🍀</div>
+<div class="clover" onclick="clickClover(this)">🍀</div>
+
+</div>
+
+<div id="message"></div>
+<div id="final">❤️ 杨思凝喜欢蔡仕华 ❤️</div>
+
+<script>
+
+let blessings=[
+"愿你每天都过得安心而快乐",
+"愿未来的路一直顺利",
+"愿所有努力都被世界温柔回应",
+"愿你身边永远有人支持你",
+"愿生活对你多一点偏爱",
+"愿你的梦想慢慢实现",
+"愿你被很多很多温柔包围",
+"愿未来有很多值得期待的日子",
+"最后一个愿望：希望能一直陪在你身边"
+];
+
+let count=0;
+
+function clickClover(el){
+
+if(el.innerHTML=="✨") return;
+
+el.innerHTML="✨";
+
+document.getElementById("message").innerText=blessings[count];
+
+createFlower();
+
+count++;
+
+if(count==9){
+document.getElementById("final").style.display="block";
+}
+
+}
+
+/* 飘花动画 */
+
+function createFlower(){
+
+for(let i=0;i<8;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
